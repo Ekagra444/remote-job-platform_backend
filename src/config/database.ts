@@ -8,9 +8,12 @@ export async function initializeDatabase(): Promise<void> {
   try {
     pool = new Pool({
       connectionString: config.database.url,
+      ssl:{
+        rejectUnauthorized:false,
+      },
       max: 20,
-      idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 2000,
+      idleTimeoutMillis: 30_000,
+      connectionTimeoutMillis: 20_000,
     })
 
     const client = await pool.connect()
