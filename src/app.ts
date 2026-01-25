@@ -8,7 +8,8 @@ import { initializeDatabase, closeDatabase } from "./config/database"
 import { errorHandler } from "./middleware/errorHandler"
 import apiRoutes from "./routes"
 import logger from "./utils/logger"
-
+import dotenv from "dotenv"
+dotenv.config();
 const app: Express = express()
 
 // Middleware
