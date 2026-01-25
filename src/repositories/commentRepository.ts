@@ -10,7 +10,7 @@ export interface CommentFilter {
 }
 
 export class CommentRepository {
-  async create(userId: string, platformId: string, content: string, parentId?: string): Promise<Comment> {
+  async create(userId: string, platformId: string, content: string, parentId?: string|null): Promise<Comment> {
     const query = `
       INSERT INTO comments (user_id, platform_id, content, parent_id)
       VALUES ($1, $2, $3, $4)

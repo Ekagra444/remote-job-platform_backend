@@ -1,11 +1,11 @@
 import { commentRepository } from "../repositories/commentRepository"
 import { platformRepository } from "../repositories/platformRepository"
 import { voteRepository } from "../repositories/voteRepository"
-import { NotFoundError, ForbiddenError } from "../utils/errors"
+import { NotFoundError, ForbiddenError, ConflictError } from "../utils/errors"
 import logger from "../utils/logger"
 
 export class CommentService {
-  async createComment(userId: string, platformId: string, content: string, parentId?: string): Promise<any> {
+  async createComment(userId: string, platformId: string, content: string, parentId?: string|null): Promise<any> {
     // Verify platform exists
     const platform = await platformRepository.findById(platformId)
     if (!platform) {
@@ -18,9 +18,12 @@ export class CommentService {
       if (!parent) {
         throw new NotFoundError("Parent comment not found")
       }
+      if(parent.platformId!=platformId){
+        throw new ConflictError("Parent comment belongs to another platform")
+      }
     }
 
-    const comment = await commentRepository.create(userId, platformId, content, parentId)
+    const comment = await commentRepository.create(userId, platformId, content, parentId??null)
 
     // If it's a reply, update parent reply count
     if (parentId) {

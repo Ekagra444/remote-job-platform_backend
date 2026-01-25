@@ -15,10 +15,10 @@ export class CommentController {
 
     const schema = z.object({
       content: contentSchema,
-      parentId: z.string().uuid(),
+      parentId: z.uuid().optional(),
     });
 
-    const { content, parentId } = validateData(req.body, schema);
+    const {parentId,content} = validateData(req.body, schema);
     const paramsSchema = z.object({
       platformId: z.uuid(),
     });
